@@ -12,6 +12,8 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
   <title>Kronologia ariketa | Historia</title>
+  <script data-goatcounter="https://gertakariapp.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header>
@@ -61,7 +63,16 @@
   </dialog>
   
   <footer class="footer-licencia">
-  <img src="assets/logo.png" alt="Fisikasi logoa" class="footer-logo">
+  <a href="https://fisikasi2016.github.io/FISIKASI/index.html"
+   aria-label="Fisikasi webgunera joan"
+   title="Fisikasi webgunera joan">
+
+  <img src="assets/logo.png"
+       alt="Fisikasi logoa"
+       class="footer-logo"
+       style="cursor:pointer;">
+
+</a>
 
   <p>
     Lan hau @Fisikasi-rena da, eta
@@ -70,7 +81,23 @@
     </a>
     lizentziapean dago.
   </p>
+<div class="visit-counter" style="display:flex;align-items:center;justify-content:center;gap:6px;margin:12px auto;font-size:13px;opacity:.75" aria-label="Bisita kopurua">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+    <span id="visit-count-value">…</span> bisita
+  </div>
 </footer>
   <script src="app.js" defer></script>
+  <script>
+  (async function () {
+    const el = document.getElementById('visit-count-value');
+    try {
+      const res = await fetch('https://gertakariapp.goatcounter.com/counter/TOTAL.json', {cache:'no-store'});
+      if (!res.ok) throw new Error('Counter unavailable');
+      const data = await res.json();
+      if (typeof data.count !== 'string' && typeof data.count !== 'number') throw new Error('Invalid count');
+      el.textContent = data.count;
+    } catch { el.textContent = '—'; }
+  })();
+  </script>
 </body>
 </html>
